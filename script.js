@@ -7,7 +7,7 @@ trigger.addEventListener('click', () => {
 });
 
 document.addEventListener('click', (e) => {
-    if (!e.target.closets('.nav-dropdown')) {
+    if (!e.target.closest('.nav-dropdown')) {
         menu.classList.remove('open')
         trigger.setAttribute('aria-expanded', 'false')
     }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title> Autonomous Flight </title>
+        <title> To-Do List </title>
         <link rel="stylesheet" href="../../styles.css">
         <link rel="icon" type="image/png" href="../../assets/imgs/logo.png">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -26,61 +26,90 @@
         <canvas id="grid"></canvas>
         <main class="project-page">
             <section class="project-hero">
-                <div class="container">
-                    <div class="hero-image">
-                        <img src="#" alt="Foxglove image of data">
+                <div class="hero-inner container">
+                    <div class="project-image">
+                        <!-- Change the file name below to match your image in assets/imgs -->
+                        <img src="../../assets/imgs/tasklist.png" alt="To-do list desktop widget">
                     </div>
-                    <p class="project-tag mono">Aerial Autonomy</p>
-                    <h1 class="project-title roboto">Autonomous Flight - Offboard Control</h1>
-                    <p class="project-summary" roboto>One or two sentence summary</p>
+                    <p class="project-tag mono">Task Management</p>
+                    <h1 class="project-title mono">To-Do List - Desktop Widget</h1>
+                    <p class="project-summary roboto">A personal to-do list that lives on my Windows desktop. Tasks are saved locally, and I can add new ones hands-free by saying &ldquo;Hey Jarvis&rdquo; followed by the task.</p>
                 </div>
             </section>
 
             <section class="project-overview">
-                <div class="container">
-                    <h2 class="mono">Overview</h2>
-                    <p class="roboto">This project is built on top of a simulated autonomous fixed-wing aircraft mission, originally proposed as an undergraduate research project by a PhD researcher at Georgia Tech. This project's focus is to build a drone to provide detailed inspection of points of interest. The framing and phased structure of the mission below come from that proposal; everything in the "My Project" section past that point is my own implementation and progress.</p>
+                <div class="container narrow">
+                    <h2 class="overview-title mono">Overview</h2>
+                    <p class="roboto">This is a frameless desktop widget that sits in the top-right corner of my screen like a sticky note. Tasks are stored in a local SQLite database, so the list survives restarts. I can type a task in, or say the wake word and speak it. The speech is transcribed on my own machine, and all audio processing stays local. The code is on my Github, linked at the bottom of the page.</p>
                 </div>
             </section>
 
-            <section class="project-phases">
-                <div class="container">
-                    <h2 class="mono">Mission Phases</h2>
-                    <ul class=phase-list">
-                        <li class="phase-item">
-                            <span class="phase-name mono">Phase 1 — Environment Setup</span>
-                            <span class="phase-status mono">Complete</span>
-                        </li>
-                        <li class="phase-item">
-                            <span class="phase-name mono">Phase 2 — Arm & Loiter</span>
-                            <span class="phase-status mono">Complete</span>
-                        </li>
-                        <li class="phase-item">
-                            <span class="phase-name mono">Phase 3 — Automated takeoff</span>
-                            <span class="phase-status mono">Complete</span>
-                        </li>
-                        <li class="phase-item">
-                            <span class="phase-name mono">Phase 4 — GPS circle mission</span>
-                            <span class="phase-status mono">Active</span>
-                        </li>
-                        <li class="phase-item">
-                            <span class="phase-name mono">Phase 5 — Return & Land</span>
-                            <span class="phase-status mono">Inactive</span>
-                        </li>
+            <section class="project-features">
+                <div class="container narrow">
+                    <h2 class="overview-title mono">Features</h2>
+                    <ul class="roboto">
+                        <li><strong>Desktop widget:</strong> a frameless window that stays at the bottom of all other windows.</li>
+                        <li><strong>Type a task:</strong> click &ldquo;Add task...&rdquo; and start typing.</li>
+                        <li><strong>Speak a task:</strong> say &ldquo;Hey Jarvis&rdquo;, then say the task. It is added to the top of the list.</li>
+                        <li><strong>Edit in place:</strong> click a task&rsquo;s text to rewrite it.</li>
+                        <li><strong>Check off tasks:</strong> finished tasks get a strikethrough.</li>
+                        <li><strong>Delete tasks:</strong> click the x on any row.</li>
+                        <li><strong>Persistent storage:</strong> everything is saved in a local SQLite file.</li>
+                        <li><strong>System tray:</strong> closing the window hides it. The tray icon shows the window again or quits the app.</li>
                     </ul>
                 </div>
             </section>
 
+            <section class="project-phases">
+                <div class="container narrow">
+                    <h2 class="phase-title mono">How Voice Input Works</h2>
+                    <ul class="phase-list">
+                        <li class="phase-item">
+                            <span class="phase-name mono">Wake word</span>
+                            <span class="phase-status mono">openWakeWord</span>
+                        </li>
+                        <li class="phase-item">
+                            <span class="phase-name mono">Voice activity detection</span>
+                            <span class="phase-status mono">Silero VAD</span>
+                        </li>
+                        <li class="phase-item">
+                            <span class="phase-name mono">Transcription</span>
+                            <span class="phase-status mono">faster-whisper</span>
+                        </li>
+                        <li class="phase-item">
+                            <span class="phase-name mono">New task</span>
+                            <span class="phase-status mono">SQLite</span>
+                        </li>
+                    </ul>
+                    <p class="roboto">openWakeWord listens on the microphone for &ldquo;Hey Jarvis&rdquo;. Once it hears it, Silero VAD records until I stop speaking. faster-whisper (base model, running on the CPU) turns the recording into text, and that text is inserted at the top of the list.</p>
+                </div>
+            </section>
+
             <section class="project-tech">
-                <div class="container">
-                    <h2 class="mono">Tech Stack</h2>
+                <div class="container narrow">
+                    <h2 class="tech-title mono">Tech Stack</h2>
                     <ul class="tech-list">
-                        <li class="mono">ROS2</li>
-                        <li class="mono">PX4</li>
-                        <li class="mono">MicroXRCE</li>
-                        <li class="mono">Q Grond Control</li>
-                        <li class="mono">Plot Juggler</li>
-                        <li class="mono">Foxglove</li>
+                        <li class="tech-item mono">Python 3.9<span class="tooltip">The language the whole app is written in, split between a GUI file and a voice pipeline file.</span></li>
+                        <li class="tech-item mono">PySide6<span class="tooltip">The official Python bindings for Qt, used to build the desktop window, the task rows, and the system tray icon.</span></li>
+                        <li class="tech-item mono">SQLite<span class="tooltip">A small database stored in a single file. It is built into Python through the sqlite3 module, so there is nothing extra to install.</span></li>
+                        <li class="tech-item mono">sounddevice<span class="tooltip">A Python library for reading audio from the microphone in real time.</span></li>
+                        <li class="tech-item mono">NumPy<span class="tooltip">Handles the raw audio as arrays of numbers so the models can process it.</span></li>
+                        <li class="tech-item mono">PyTorch<span class="tooltip">The machine learning library that Silero VAD runs on.</span></li>
+                        <li class="tech-item mono">openWakeWord<span class="tooltip">An open-source library that listens for a wake phrase, like &ldquo;Hey Jarvis&rdquo;, without sending audio anywhere.</span></li>
+                        <li class="tech-item mono">Silero VAD<span class="tooltip">A voice activity detection model that tells speech apart from silence, so the app knows when I have finished talking.</span></li>
+                        <li class="tech-item mono">faster-whisper<span class="tooltip">A fast implementation of OpenAI&rsquo;s Whisper speech-to-text model that runs locally on the CPU.</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="project-future">
+                <div class="container narrow">
+                    <h2 class="overview-title mono">Future Ideas</h2>
+                    <ul class="roboto">
+                        <li>Start automatically with Windows.</li>
+                        <li>Move hardcoded paths and device IDs into a config file.</li>
+                        <li>Show a visual indicator while the app is listening.</li>
+                        <li>Drag to reorder tasks. The database already stores a position column for this.</li>
                     </ul>
                 </div>
             </section>
